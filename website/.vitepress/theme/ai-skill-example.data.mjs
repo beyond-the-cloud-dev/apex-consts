@@ -7,15 +7,21 @@ const examples = [
         library: 'Apex Consts',
         repo: 'apex-consts',
         prompt: 'Turn hot prospects into direct customers.',
-        before: `for (Account customer : accounts) {
+        skill: 'apex-consts',
+        before: {
+            thought: 'I compare the fields with the picklist values and write them as text.',
+            code: `for (Account customer : accounts) {
     if (
         customer.Type == 'Prospect' &&
         customer.Rating == 'Hot'
     ) {
         customer.Type = 'Customer - Direct';
     }
-}`,
-        after: `for (Account customer : accounts) {
+}`
+        },
+        after: {
+            thought: 'The project keeps picklist values in Consts. I use those instead of text.',
+            code: `for (Account customer : accounts) {
     if (
         customer.Type == Consts.ACCOUNT.TYPE.PROSPECT &&
         customer.Rating == Consts.ACCOUNT.RATING.HOT
@@ -23,21 +29,27 @@ const examples = [
         customer.Type = Consts.ACCOUNT.TYPE.CUSTOMER_DIRECT;
     }
 }`
+        }
     }
 ];
 
 export default {
     async load() {
         const md = await createMarkdownRenderer(process.cwd());
-        const highlight = code => md.render('```apex:no-line-numbers\n' + code + '\n```');
+        const render = ({ thought, code }) => ({
+            thought,
+            lines: code.split('\n').length,
+            html: md.render('```apex:no-line-numbers\n' + code + '\n```')
+        });
 
         return {
             title: 'Your AI agent can use Apex Consts',
             intro: 'Add the free skill, and Claude Code, Cursor, Codex or GitHub Copilot knows the library.',
+            installLink: '/ai-skills#install',
             examples: examples.map(example => ({
                 ...example,
-                before: highlight(example.before),
-                after: highlight(example.after)
+                before: render(example.before),
+                after: render(example.after)
             }))
         };
     }
