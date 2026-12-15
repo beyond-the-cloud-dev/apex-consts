@@ -89,3 +89,13 @@ public class Consts {
     }
 }
 ```
+
+## AI Skills
+
+Skills that teach AI coding agents (Claude Code, Cursor, Codex, GitHub Copilot) how to use constants and add new ones for an object:
+
+```bash
+npx skills add beyond-the-cloud-dev/apex-consts
+```
+
+The files are in [`skills`](./skills). Read more in the [documentation](https://apexconsts.beyondthecloud.dev/ai-skills).
