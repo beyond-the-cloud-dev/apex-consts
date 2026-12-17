@@ -1,5 +1,7 @@
 ---
 description: Free skills that teach AI coding agents how to use constants and add new ones for an object with Apex Consts.
+aside: false
+pageClass: ai-skills-page
 ---
 
 # AI Skills
@@ -8,11 +10,15 @@ Skills are short guides for AI coding agents, such as Claude Code, Cursor, Codex
 
 They are free and open source (MIT), like the library.
 
-| Skill | What it helps with |
-| --- | --- |
-| `apex-consts` | Using constants and adding them for an object |
+| Skill | What it helps with | Source |
+| --- | --- | --- |
+| `apex-consts` | Using constants and adding them for an object | [GitHub](https://github.com/beyond-the-cloud-dev/apex-consts/tree/main/skills/apex-consts) |
 
-[See the files on GitHub](https://github.com/beyond-the-cloud-dev/apex-consts/tree/main/skills)
+<llm-exclude>
+
+<AiSkillExample />
+
+</llm-exclude>
 
 ## Install
 
