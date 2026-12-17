@@ -98,6 +98,7 @@ export default defineConfig({
         items: [
           { text: 'Getting Started', link: '/getting-started' },
           { text: 'Installation', link: '/installation' },
+          { text: 'AI Skills', link: '/ai-skills' },
           { text: 'How It Works', link: '/how-it-works' }
         ]
       },
